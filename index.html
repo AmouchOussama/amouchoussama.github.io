@@ -3,466 +3,357 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amouch Oussama — Portfolio Génie Industriel</title>
+<meta name="theme-color" content="#0A111E">
+<meta name="description" content="Portfolio d'Amouch Oussama, élève ingénieur en Génie Industriel. Lean Six Sigma, supply chain, amélioration continue.">
+<title>Amouch Oussama · Portfolio · Élève ingénieur en Génie Industriel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#0f172a; --ink-soft:#1e293b; --paper:#f4f6f9; --surface:#ffffff;
-  --primary:#1d4ed8; --primary-deep:#0b1e3f; --accent:#0d9488; --accent-soft:rgba(13,148,136,.10);
-  --line:rgba(15,23,42,.10); --text:#0f172a; --text-secondary:#5b6678;
-}
+:root{--bg:#0A111E;--bg2:#0e1829;--card:rgba(255,255,255,.04);--line:rgba(255,255,255,.09);--text:#e8edf5;--mute:#8b98ad;--a:#2dd4bf;--b:#3b82f6;--grad:linear-gradient(120deg,var(--b),var(--a))}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Inter',-apple-system,sans-serif;background:var(--paper);color:var(--text);line-height:1.6;overflow-x:hidden}
-.container{max-width:1140px;margin:0 auto;padding:0 24px}
-h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;line-height:1.1}
 .mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+::selection{background:var(--a);color:#05202a}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:200}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.16),transparent 65%);pointer-events:none;transform:translate(-50%,-50%);z-index:0;left:50%;top:30%}
+
+/* Nav */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:6px;padding:8px 10px 8px 22px;border-radius:999px;background:rgba(10,17,30,.65);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);width:min(960px,calc(100% - 24px))}
+.logo{font-family:'Space Grotesk';font-weight:700;letter-spacing:1px;color:#fff;text-decoration:none;margin-right:auto;font-size:.95rem}
+.logo span{color:var(--a)}
+nav a.l{color:var(--mute);text-decoration:none;font-size:.82rem;padding:8px 14px;border-radius:999px;transition:.25s}
+nav a.l:hover,nav a.l.on{color:#fff;background:rgba(255,255,255,.08)}
+nav a.cta{background:var(--grad);color:#04141c;font-weight:600;font-size:.82rem;padding:9px 18px;border-radius:999px;text-decoration:none}
 
 /* Hero */
-.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
-  background:radial-gradient(circle at 20% 15%,rgba(29,78,216,.45),transparent 50%),radial-gradient(circle at 85% 85%,rgba(13,148,136,.30),transparent 45%),var(--primary-deep)}
-.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(circle at 50% 40%,black 0%,transparent 75%)}
-.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:3px;text-transform:uppercase;color:#5eead4;text-align:center;margin-bottom:26px;opacity:0;animation:riseIn .7s ease-out .1s forwards}
-.hero-content{position:relative;z-index:1;text-align:center;color:#fff}
-.profile-container{display:flex;flex-direction:column;align-items:center;gap:30px}
-.profile-image{width:176px;height:176px;border-radius:50%;background:var(--surface);overflow:hidden;border:4px solid rgba(255,255,255,.25);box-shadow:0 20px 50px rgba(0,0,0,.4);opacity:0;animation:riseIn .8s ease-out .25s forwards,float 3.4s ease-in-out 1.2s infinite}
-.profile-image img{width:100%;height:100%;object-fit:cover;display:block}
-.profile-image.placeholder{display:flex;align-items:center;justify-content:center;font-size:60px}
-@keyframes riseIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-.hero-text h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700;letter-spacing:-.5px;opacity:0;animation:riseIn .8s ease-out .4s forwards}
-.hero-text .subtitle{margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:.95rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.7);opacity:0;animation:riseIn .8s ease-out .55s forwards}
-.scroll-indicator{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.35);border-radius:14px;cursor:pointer}
-.scroll-indicator::after{content:'';position:absolute;top:8px;left:50%;transform:translateX(-50%);width:4px;height:8px;background:#5eead4;border-radius:2px;animation:scrollDot 1.6s ease-in-out infinite}
-@keyframes scrollDot{0%{opacity:1;top:8px}60%,100%{opacity:0;top:22px}}
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden;
+background:radial-gradient(circle at 80% 20%,rgba(45,212,191,.14),transparent 45%),radial-gradient(circle at 10% 80%,rgba(59,130,246,.18),transparent 50%)}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(circle at 50% 40%,#000,transparent 72%);-webkit-mask-image:radial-gradient(circle at 50% 40%,#000,transparent 72%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--a);padding:7px 14px;border:1px solid rgba(45,212,191,.3);border-radius:999px;background:rgba(45,212,191,.07)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 0 0 rgba(45,212,191,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hero h1{font-size:clamp(3rem,8.5vw,6.6rem);font-weight:700;letter-spacing:-2px;margin:26px 0 10px}
+.hero h1 .out{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
+.hero h1 .fill{display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:1.15rem;color:var(--mute);max-width:520px;margin-top:18px}
+.role b{color:#fff;font-weight:500}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:12px;font-weight:600;font-size:.92rem;text-decoration:none;transition:.25s;border:1px solid transparent}
+.btn.p{background:var(--grad);color:#04141c}
+.btn.p:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(45,212,191,.28)}
+.btn.s{border-color:var(--line);color:#fff;background:var(--card)}
+.btn.s:hover{border-color:var(--a);transform:translateY(-3px)}
+.photo{position:relative;width:min(340px,80%);aspect-ratio:1;margin:0 auto}
+.photo::before{content:'';position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(from 0deg,var(--b),var(--a),transparent 60%,var(--b));animation:spin 8s linear infinite;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo .img{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:4rem;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;font-family:'JetBrains Mono';font-size:.7rem;padding:7px 12px;border-radius:8px;background:rgba(10,17,30,.8);backdrop-filter:blur(8px);border:1px solid var(--line);animation:float 4s ease-in-out infinite}
+.tag.t1{top:6%;left:-14%}.tag.t2{bottom:12%;right:-12%;animation-delay:1.2s}.tag.t3{bottom:-2%;left:6%;animation-delay:2.2s}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* Marquee */
+.marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:16px 0;position:relative;z-index:1}
+.track{display:flex;gap:48px;width:max-content;animation:slide 32s linear infinite}
+.track span{font-family:'Space Grotesk';font-size:1.05rem;color:var(--mute);white-space:nowrap}
+.track span::after{content:'✦';margin-left:48px;color:var(--a)}
+@keyframes slide{to{transform:translateX(-50%)}}
 
 /* Sections */
-section{padding:100px 0;position:relative}
-section:nth-child(even){background:var(--surface)}
-.section-head{margin-bottom:56px;text-align:center}
-.section-tag{font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--primary);display:block;margin-bottom:10px}
-.section-icon{width:68px;height:68px;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;background:var(--accent-soft);border:1px solid rgba(13,148,136,.25);border-radius:18px;animation:float 3.4s ease-in-out infinite}
-.section-icon img{width:38px;height:38px;object-fit:contain}
-h2{font-size:clamp(1.8rem,3.4vw,2.4rem);font-weight:700;color:var(--ink)}
-.about-content{max-width:720px;margin:0 auto;text-align:center;font-size:1.15rem;color:var(--text-secondary)}
+section{padding:110px 0;position:relative;z-index:1}
+.head{display:flex;align-items:baseline;gap:18px;margin-bottom:54px;flex-wrap:wrap}
+.num{font-size:.85rem;color:var(--a)}
+h2{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:700;letter-spacing:-1px}
+.head::after{content:'';flex:1;min-width:60px;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+.about p{font-size:1.25rem;color:var(--mute)}
+.about p b{color:#fff;font-weight:500}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{padding:22px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.stat strong{display:block;font-family:'Space Grotesk';font-size:2.2rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat small{color:var(--mute);font-size:.8rem}
 
-/* Compétences techniques */
-.shapes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
-.shape-card{position:relative;background:var(--surface);padding:32px 26px 28px;border-radius:16px;border:1px solid var(--line);overflow:hidden;transition:all .3s ease}
-.shape-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent));transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
-.shape-card:hover::before{transform:scaleX(1)}
-.shape-card:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(29,78,216,.14);border-color:transparent}
-.shape-index{position:absolute;top:20px;right:22px;font-size:.72rem;color:var(--text-secondary);opacity:.45}
-.shape-icon{width:60px;height:60px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;background:var(--accent-soft);border-radius:14px;margin-bottom:20px;animation:float 3.2s ease-in-out infinite}
-.shape-card:nth-child(2n) .shape-icon{animation-delay:.4s}
-.shape-card:nth-child(3n) .shape-icon{animation-delay:.8s}
-.shape-card:nth-child(5n) .shape-icon{animation-delay:1.2s}
-.shape-card h3{font-size:1.05rem;font-weight:600;color:var(--ink);margin-bottom:8px}
-.shape-desc{font-size:.87rem;color:var(--text-secondary);line-height:1.55}
+/* Cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;transition:.35s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(45,212,191,.12),transparent 55%);opacity:0;transition:.3s}
+.card:hover::before{opacity:1}
+.card:hover{transform:translateY(-6px);border-color:rgba(45,212,191,.4)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.sk{padding:28px 26px}
+.sk .ic{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.25);margin-bottom:18px}
+.sk h3{font-size:1.1rem;margin-bottom:8px}
+.sk p{color:var(--mute);font-size:.88rem}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.chip{font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:600;color:var(--primary);background:rgba(29,78,216,.08);border:1px solid rgba(29,78,216,.18);padding:3px 9px;border-radius:5px}
+.chip{font-family:'JetBrains Mono';font-size:.68rem;color:var(--a);background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.22);padding:3px 9px;border-radius:6px}
+.sk .n{position:absolute;top:18px;right:20px;font-size:.7rem;color:var(--mute);opacity:.5}
 
-/* Éducation */
-.education-timeline{max-width:780px;margin:20px auto 0}
-.flow-step{display:grid;grid-template-columns:92px 1fr;position:relative}
-.flow-marker{display:flex;flex-direction:column;align-items:center}
-.flow-tag{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:600;color:#fff;background:var(--primary);border-radius:5px;padding:5px 8px;white-space:nowrap}
-.flow-connector{width:2px;flex:1;background:repeating-linear-gradient(to bottom,var(--line) 0 6px,transparent 6px 12px);margin-top:8px}
-.flow-step:last-child .flow-connector{display:none}
-.flow-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px 28px;margin-bottom:34px;transition:all .25s ease}
-.flow-card:hover{border-color:var(--primary);box-shadow:0 10px 26px rgba(29,78,216,.10);transform:translateX(4px)}
-.flow-card h3{color:var(--primary-deep);font-size:1.15rem;margin-bottom:4px}
-.flow-card .year{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--accent);font-weight:600;margin-bottom:8px;display:block}
-.flow-card p.desc{color:var(--text-secondary);font-size:.95rem}
+/* Experience */
+.xp{padding:38px;margin-bottom:28px}
+.xp-top{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding-bottom:26px;border-bottom:1px dashed var(--line);margin-bottom:24px}
+.logo-co{width:110px;height:110px;object-fit:contain;border-radius:18px;background:#fff;padding:12px}
+.xp-top .lab{font-size:.72rem;letter-spacing:2px;color:var(--a)}
+.xp-top h3{font-size:1.5rem;margin:6px 0 4px}
+.xp-top p{color:var(--mute)}
+.xp ul{list-style:none}
+.xp li{position:relative;padding-left:28px;margin-bottom:12px;color:var(--mute)}
+.xp li::before{content:'';position:absolute;left:0;top:9px;width:10px;height:2px;background:var(--grad)}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.badge{font-family:'JetBrains Mono';font-size:.78rem;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.gal{margin-top:26px;display:flex;gap:12px}
+.gi{position:relative;width:170px;aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;background:var(--bg2)}
+.gi img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.gi:hover img{transform:scale(1.08)}
+.gi.empty{border-style:dashed;cursor:default;display:flex;align-items:center;justify-content:center;font-size:.72rem;color:var(--mute)}
+.gi.empty img{display:none}.gi.empty::after{content:'Photo à ajouter'}
 
-/* Outils */
-.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:28px}
-.tool-card{background:var(--surface);padding:30px 16px 24px;border-radius:14px;text-align:center;border:1px solid var(--line);transition:all .3s ease}
-.tool-card:hover{transform:translateY(-8px);border-color:var(--primary);box-shadow:0 18px 38px rgba(29,78,216,.14)}
-.tool-icon{width:100%;height:84px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;animation:float 3.2s ease-in-out infinite}
-.tool-card:nth-child(2n) .tool-icon{animation-delay:.35s}
-.tool-card:nth-child(3n) .tool-icon{animation-delay:.7s}
-.tool-card:nth-child(4n) .tool-icon{animation-delay:1.05s}
-.tool-card:nth-child(5n) .tool-icon{animation-delay:1.4s}
-.tool-icon img{max-width:92px;max-height:84px;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(15,23,42,.15));transition:transform .3s ease}
-.tool-card:hover .tool-icon img{transform:scale(1.08)}
-.tool-card h4{font-size:.88rem;font-weight:600;color:var(--ink)}
+/* Timeline */
+.tl{max-width:760px;position:relative;padding-left:34px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--b),var(--a),transparent)}
+.tl .it{position:relative;padding:24px 28px;margin-bottom:20px}
+.tl .it::after{content:'';position:absolute;left:-34px;top:30px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--a)}
+.tl .yr{font-family:'JetBrains Mono';font-size:.78rem;color:var(--a)}
+.tl h3{font-size:1.25rem;margin:6px 0}
+.tl p{color:var(--mute);font-size:.93rem}
 
-/* Stage */
-.internship-card{max-width:860px;margin:10px auto 0;background:var(--surface);border-radius:12px;padding:40px;border:1px solid var(--line);border-top:3px solid var(--accent)}
-.internship-header{display:flex;align-items:center;gap:24px;margin-bottom:28px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px dashed var(--line)}
-.company-logo{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 10px 22px rgba(15,23,42,.22));animation:float 3.6s ease-in-out infinite;transition:transform .3s ease}
-.internship-card:hover .company-logo{transform:scale(1.05)}
-.internship-info .label{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px;font-weight:600}
-.internship-info h3{color:var(--primary-deep);font-size:1.4rem;margin-bottom:4px}
-.internship-info .company{color:var(--text-secondary)}
-.internship-description p.lead{font-weight:600;color:var(--ink);margin-bottom:12px}
-.internship-description ul{list-style:none;margin-top:8px}
-.internship-description li{padding-left:26px;margin-bottom:12px;position:relative;color:var(--text-secondary)}
-.internship-description li::before{content:'';position:absolute;left:0;top:7px;width:8px;height:8px;background:var(--accent);border-radius:2px}
-.tools-used{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.tool-badge{font-family:'JetBrains Mono',monospace;background:var(--accent-soft);color:var(--primary-deep);padding:6px 14px;border-radius:5px;font-size:.82rem;font-weight:600;border:1px solid rgba(13,148,136,.3)}
+/* Tools */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:18px}
+.tool{padding:26px 12px 20px;text-align:center}
+.tool .ti{height:74px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;margin-bottom:12px}
+.tool img{max-width:78px;max-height:70px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));transition:.3s}
+.tool:hover img{transform:scale(1.12) rotate(-3deg)}
+.tool h4{font-size:.85rem;font-weight:500}
 
-/* Galerie */
-.gallery{margin-top:30px;padding-top:24px;border-top:1px dashed var(--line)}
-.gallery h4{font-size:1.05rem;color:var(--primary-deep);margin-bottom:14px}
-.gallery-grid{display:grid;grid-template-columns:minmax(0,320px);gap:14px}
-.gallery-item:not(:first-child),.gallery-item.empty:not(:first-child){display:none}
-.gallery-item:first-child::before{content:attr(data-count);position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(11,30,63,.85);color:#fff;font-family:'JetBrains Mono',monospace;font-size:.72rem;padding:4px 10px;border-radius:5px}
-.gallery-item{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--paper);border:1px solid var(--line);cursor:zoom-in}
-.gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
-.gallery-item:hover img{transform:scale(1.06)}
-.gallery-item.empty{cursor:default;border-style:dashed;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:.78rem;color:var(--text-secondary)}
-.gallery-item.empty img{display:none}
-.gallery-item.empty::after{content:'Photo à ajouter';}
-
-/* Lightbox */
-.lightbox{position:fixed;inset:0;background:rgba(11,30,63,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:24px;cursor:zoom-out}
-.lightbox.open{display:flex}
-.lightbox img{max-width:min(100%,1000px);max-height:86vh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5);cursor:default}
-.lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:1.5rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
-.lb-btn:hover{background:var(--accent)}
-.lb-prev{left:20px}.lb-next{right:20px}
-.lb-count{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:#fff;font-family:'JetBrains Mono',monospace;font-size:.85rem}
-.lb-close{position:absolute;top:18px;right:20px;width:42px;height:42px;font-size:1.3rem;transform:none}
-
-/* Certifications */
-.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
-.cert-card{background:var(--surface);padding:26px 28px;border-radius:10px;border:1px solid var(--line);border-left:3px solid var(--primary);transition:all .25s ease}
-.cert-card:hover{transform:translateX(6px);border-left-color:var(--accent)}
-.cert-card h3{color:var(--primary-deep);font-size:1.05rem;margin-bottom:10px}
-.cert-card .badge{font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:1px;font-weight:600}
+/* Certs */
+.cert{padding:28px;display:flex;gap:18px;align-items:center}
+.cert .ic{font-size:1.8rem;width:56px;height:56px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:14px;background:rgba(45,212,191,.1)}
+.cert h3{font-size:1.02rem;margin-bottom:4px}
+.cert span{font-size:.74rem;color:var(--a);letter-spacing:1px;text-transform:uppercase}
 
 /* Contact */
-.contact-content{max-width:600px;margin:0 auto;text-align:center}
-.contact-buttons{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:36px}
-.contact-btn{display:inline-flex;align-items:center;gap:12px;padding:14px 32px;background:var(--primary);color:#fff;text-decoration:none;border-radius:8px;font-weight:600;transition:all .25s ease}
-.contact-btn:hover{background:var(--primary-deep);transform:translateY(-3px)}
-.contact-btn.secondary{background:transparent;color:var(--primary);border:1.5px solid var(--primary)}
-.contact-btn.secondary:hover{background:var(--primary);color:#fff}
-.contact-icon{width:22px;height:22px;object-fit:contain;flex-shrink:0}
-footer{background:var(--primary-deep);padding:28px 0;text-align:center;color:rgba(255,255,255,.55);font-family:'JetBrains Mono',monospace;font-size:.8rem}
+.contact{text-align:center;padding:70px 30px;background:linear-gradient(135deg,rgba(59,130,246,.14),rgba(45,212,191,.1));border-radius:28px;border:1px solid var(--line)}
+.contact h2{font-size:clamp(2.2rem,6vw,4.2rem);margin-bottom:16px}
+.contact p{color:var(--mute);max-width:520px;margin:0 auto}
+.contact .hero-cta{justify-content:center}
+.ci{width:20px;height:20px;object-fit:contain}
+footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--mute);font-family:'JetBrains Mono';font-size:.78rem;position:relative;z-index:1}
 
-.fade-in{opacity:0;transform:translateY(24px);transition:all .6s ease}
-.fade-in.visible{opacity:1;transform:translateY(0)}
+/* Lightbox */
+.lb{position:fixed;inset:0;background:rgba(5,9,17,.94);display:none;align-items:center;justify-content:center;z-index:300;padding:24px}
+.lb.open{display:flex}
+.lb img{max-width:min(100%,1000px);max-height:84vh;border-radius:12px}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font-size:1.4rem;cursor:pointer;transition:.2s}
+.lb button:hover{background:var(--a);color:#04141c}
+.lb .pv{left:20px}.lb .nx{right:20px}.lb .cl{top:20px;right:20px}
+.lb .ct{position:absolute;bottom:22px;font-family:'JetBrains Mono';font-size:.82rem;color:var(--mute)}
 
-@media (max-width:768px){
-  section{padding:70px 0}
-  .flow-step{grid-template-columns:64px 1fr}
-  .flow-tag{font-size:.62rem;padding:4px 5px}
-  .internship-header{flex-direction:column;align-items:flex-start}
-  .internship-card{padding:26px}
-  .company-logo{width:100px;height:100px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  nav a.l{display:none}
+  .hero .wrap,.about{grid-template-columns:1fr}
+  .photo{order:-1;width:min(240px,70%)}
+  .tag{display:none}
+  section{padding:76px 0}
+  .xp{padding:24px}
+  .logo-co{width:84px;height:84px}
+  .gi{width:calc(33% - 8px)}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-a:focus-visible,.scroll-indicator:focus-visible,.gallery-item:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+a:focus-visible,.gi:focus-visible,button:focus-visible{outline:2px solid var(--a);outline-offset:3px}
 </style>
 </head>
 <body>
+<div id="progress"></div><div id="glow"></div>
 
-<section class="hero">
-  <div class="hero-content">
-    <p class="hero-eyebrow">Génie Industriel · Promotion 2027</p>
-    <div class="profile-container">
-      <div class="profile-image placeholder">
-        <img src="photo.jpeg" alt="Photo de profil" onerror="this.style.display='none'; this.parentElement.innerHTML='📷';">
+<nav>
+  <a class="logo" href="#top">A. <span>OUSSAMA</span></a>
+  <a class="l" href="#about">Profil</a><a class="l" href="#skills">Domaines</a><a class="l" href="#education">Parcours</a><a class="l" href="#tools">Outils</a><a class="l" href="#experience">Expérience</a><a class="l" href="#certifications">Certifs</a>
+  <a class="cta" href="#contact">Contact</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow mono"><i></i>Génie Industriel · Promotion 2027</span>
+      <h1><span class="out">Amouch</span><span class="fill">Oussama</span></h1>
+      <p class="role"><b>Élève ingénieur</b> en Génie Industriel, à la recherche d'un <b>Stage PFE</b>.</p>
+      <div class="hero-cta">
+        <a class="btn p" href="#experience">Voir mes expériences →</a>
+        <a class="btn s" href="#contact">Me contacter</a>
       </div>
-      <div class="hero-text">
-        <h1>Amouch Oussama</h1>
-        <p class="subtitle">Élève ingénieur · A la recherche d'un Stage PFE</p>
-      </div>
+    </div>
+    <div class="photo">
+      <div class="img"><img src="photo.jpeg" alt="Photo de Amouch Oussama" onerror="this.remove();this.parentElement&&0;document.querySelector('.photo .img').textContent='📷'"></div>
+      <span class="tag t1">Lean Six Sigma</span><span class="tag t2">Supply Chain</span><span class="tag t3">Power BI · VBA</span>
     </div>
   </div>
-  <div class="scroll-indicator" role="button" aria-label="Défiler vers le bas" tabindex="0"></div>
-</section>
+</header>
 
-<section id="about">
-  <div class="container">
-    <div class="section-head">
-      <span class="section-tag mono">01 · Profil</span>
-      <div class="section-icon"><img src="about.png" alt="À propos" onerror="this.parentElement.innerHTML='🧑‍🎓';"></div>
-      <h2>À Propos de Moi</h2>
-    </div>
-    <div class="about-content fade-in">
-      <p>Étudiant en génie industriel passionné par l'optimisation des processus, l'amélioration continue et la logistique, je possède de solides compétences en analyse et en résolution de problèmes.</p>
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section id="about"><div class="wrap">
+  <div class="head rv"><span class="num mono">01</span><h2>À propos</h2></div>
+  <div class="about rv">
+    <p>Étudiant en <b>génie industriel</b> passionné par l'<b>optimisation des processus</b>, l'<b>amélioration continue</b> et la <b>logistique</b>, je possède de solides compétences en analyse et en résolution de problèmes.</p>
+    <div class="stats">
+      <div class="stat"><strong>2027</strong><small>Diplôme d'ingénieur</small></div>
+      <div class="stat"><strong>2</strong><small>Stages PFA réalisés</small></div>
+      <div class="stat"><strong>3</strong><small>Certifications</small></div>
+      <div class="stat"><strong>12</strong><small>Outils maîtrisés</small></div>
     </div>
   </div>
-</section>
+</div></section>
 
-<section id="shapes">
-  <div class="container">
-    <div class="section-head">
-      <span class="section-tag mono">02 · Domaines</span>
-      <div class="section-icon"><img src="skills-tech.png" alt="Compétences techniques" onerror="this.parentElement.innerHTML='⚙️';"></div>
-      <h2>Compétences Techniques</h2>
+<section id="skills" style="background:var(--bg2)"><div class="wrap">
+  <div class="head rv"><span class="num mono">02</span><h2>Compétences techniques</h2></div>
+  <div class="grid">
+    <div class="card sk rv"><span class="n mono">01</span><div class="ic">📊</div><h3>Lean Six Sigma</h3><p>Réduction des variations et élimination du gaspillage dans les processus.</p></div>
+    <div class="card sk rv"><span class="n mono">02</span><div class="ic">🚚</div><h3>Supply Chain</h3><p>Optimisation des flux logistiques et de la chaîne d'approvisionnement.</p></div>
+    <div class="card sk rv"><span class="n mono">03</span><div class="ic">📈</div><h3>Amélioration Continue</h3><p>Kaizen, PDCA et résolution structurée de problèmes.</p></div>
+    <div class="card sk rv"><span class="n mono">04</span><div class="ic">🏭</div><h3>Gestion de Production</h3><p>Planification, pilotage et suivi des ateliers de fabrication.</p></div>
+    <div class="card sk rv"><span class="n mono">05</span><div class="ic">📋</div><h3>Gestion de Projets</h3><p>Coordination des équipes, des délais et des livrables.</p></div>
+    <div class="card sk rv"><span class="n mono">06</span><div class="ic">✅</div><h3>Management de la Qualité</h3><p>Approche processus, satisfaction client et maîtrise des risques.</p><div class="chips"><span class="chip">ISO 9001</span><span class="chip">Audit</span><span class="chip">Processus</span></div></div>
+    <div class="card sk rv"><span class="n mono">07</span><div class="ic">🛠️</div><h3>Management de la Maintenance</h3><p>Pilotage de la maintenance pour maximiser la disponibilité et la fiabilité des équipements.</p><div class="chips"><span class="chip">Corrective</span><span class="chip">Préventive</span><span class="chip">Prédictive</span><span class="chip">Maintenance 4.0</span><span class="chip">TPM</span></div></div>
+  </div>
+</div></section>
+
+<section id="education"><div class="wrap">
+  <div class="head rv"><span class="num mono">03</span><h2>Éducation</h2></div>
+  <div class="tl">
+    <div class="card it rv"><span class="yr">2021 — 2022</span><h3>Baccalauréat</h3><p>Diplôme du baccalauréat avec mention très bien | Taroudannt</p></div>
+    <div class="card it rv"><span class="yr">2022 — 2024</span><h3>Cycle Préparatoire</h3><p>Classe préparatoire intégrée | Agadir</p></div>
+    <div class="card it rv"><span class="yr">2024 — 2027</span><h3>Cycle d'Ingénieur</h3><p>Spécialité : Génie Industriel | Agadir</p></div>
+  </div>
+</div></section>
+
+<section id="tools" style="background:var(--bg2)"><div class="wrap">
+  <div class="head rv"><span class="num mono">04</span><h2>Compétences et outils</h2></div>
+  <div class="tools">
+    <div class="card tool rv"><div class="ti"><img src="icons8-sap-logo-100.png" alt="SAP" onerror="this.parentElement.innerHTML='🏢'"></div><h4>ERP/SAP</h4></div>
+    <div class="card tool rv"><div class="ti"><img src="powerbi.png" alt="Power BI" onerror="this.parentElement.innerHTML='📊'"></div><h4>Power BI</h4></div>
+    <div class="card tool rv"><div class="ti"><img src="excel.png" alt="Excel" onerror="this.parentElement.innerHTML='📗'"></div><h4>Excel</h4></div>
+    <div class="card tool rv"><div class="ti"><img src="msproject.png" alt="MS Project" onerror="this.parentElement.innerHTML='📅'"></div><h4>Ms Project</h4></div>
+    <div class="card tool rv"><div class="ti"><img src="TeX.png" alt="LaTeX" onerror="this.parentElement.innerHTML='📝'"></div><h4>LaTeX</h4></div>
+    <div class="card tool rv"><div class="ti"><img src="powerpoint.png" alt="PowerPoint" onerror="this.parentElement.innerHTML='📑'"></div><h4>PowerPoint</h4></div>
+    <div class="card tool rv"><div class="ti"><img src="word.png" alt="Word" onerror="this.parentElement.innerHTML='📄'"></div><h4>Word</h4></div>
+    <div class="card tool rv"><div class="ti"><img src="python.png" alt="Python" onerror="this.parentElement.innerHTML='🐍'"></div><h4>Python</h4></div>
+    <div class="card tool rv"><div class="ti"><img src="Java.png" alt="Java" onerror="this.parentElement.innerHTML='☕'"></div><h4>Java</h4></div>
+    <div class="card tool rv"><div class="ti"><img src="MATLAB.png" alt="MATLAB" onerror="this.parentElement.innerHTML='📐'"></div><h4>MATLAB</h4></div>
+    <div class="card tool rv"><div class="ti"><img src="catia.png" alt="CATIA" onerror="this.parentElement.innerHTML='🔧'"></div><h4>CATIA</h4></div>
+    <div class="card tool rv"><div class="ti"><img src="Vscode.png" alt="VS Code" onerror="this.parentElement.innerHTML='💻'"></div><h4>VS Code</h4></div>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <div class="head rv"><span class="num mono">05</span><h2>Expérience professionnelle</h2></div>
+
+  <div class="card xp rv">
+    <div class="xp-top">
+      <img class="logo-co" src="jayda.png" alt="Logo Jayda" onerror="this.style.display='none'">
+      <div><span class="lab mono">PFA1</span><h3>Stage d'observation et d'amélioration continue</h3><p>Jayda</p></div>
     </div>
-    <div class="shapes-grid">
-      <div class="shape-card fade-in">
-        <span class="shape-index mono">01</span>
-        <div class="shape-icon">📊</div>
-        <h3>Lean Six Sigma</h3>
-        <p class="shape-desc">Réduction des variations et élimination du gaspillage dans les processus.</p>
-      </div>
-      <div class="shape-card fade-in">
-        <span class="shape-index mono">02</span>
-        <div class="shape-icon">🚚</div>
-        <h3>Supply Chain</h3>
-        <p class="shape-desc">Optimisation des flux logistiques et de la chaîne d'approvisionnement.</p>
-      </div>
-      <div class="shape-card fade-in">
-        <span class="shape-index mono">03</span>
-        <div class="shape-icon">📈</div>
-        <h3>Amélioration Continue</h3>
-        <p class="shape-desc">Kaizen, PDCA et résolution structurée de problèmes.</p>
-      </div>
-      <div class="shape-card fade-in">
-        <span class="shape-index mono">04</span>
-        <div class="shape-icon">🏭</div>
-        <h3>Gestion de Production</h3>
-        <p class="shape-desc">Planification, pilotage et suivi des ateliers de fabrication.</p>
-      </div>
-      <div class="shape-card fade-in">
-        <span class="shape-index mono">05</span>
-        <div class="shape-icon">📋</div>
-        <h3>Gestion de Projets</h3>
-        <p class="shape-desc">Coordination des équipes, des délais et des livrables.</p>
-      </div>
-      <div class="shape-card fade-in">
-        <span class="shape-index mono">06</span>
-        <div class="shape-icon">✅</div>
-        <h3>Management de la Qualité</h3>
-        <p class="shape-desc">Approche processus, satisfaction client et maîtrise des risques.</p>
-        <div class="chips"><span class="chip">ISO 9001</span><span class="chip">Audit</span><span class="chip">Processus</span></div>
-      </div>
-      <div class="shape-card fade-in">
-        <span class="shape-index mono">07</span>
-        <div class="shape-icon">🛠️</div>
-        <h3>Management de la Maintenance</h3>
-        <p class="shape-desc"> Pilotage de la maintenance pour maximiser la disponibilité et la fiabilité des équipements.</p>
-        <div class="chips"><span class="chip">Corrective</span><span class="chip">Préventive</span><span class="chip">Prédictive</span><span class="chip">Maintenance 4.0</span><span class="chip">TPM</span></div>
-      </div>
+    <ul>
+      <li>Observation et compréhension du fonctionnement des différents ateliers de production (abattage, désossage, découpe)</li>
+      <li>Réalisation d'études sur l'amélioration continue et la gestion des flux</li>
+      <li>Utilisation d'outils d'amélioration continue</li>
+    </ul>
+    <div class="badges"><span class="badge">5S</span><span class="badge">PDCA</span><span class="badge">DMAIC</span></div>
+    <div class="gal" data-gal>
+      <div class="gi" tabindex="0"><img src="jayda-1.jpeg" alt="Stage Jayda — photo 1" onerror="this.parentElement.classList.add('empty')"></div>
+      <div class="gi" tabindex="0"><img src="jayda-2.jpeg" alt="Stage Jayda — photo 2" onerror="this.parentElement.classList.add('empty')"></div>
+      <div class="gi" tabindex="0"><img src="jayda-3.jpeg" alt="Stage Jayda — photo 3" onerror="this.parentElement.classList.add('empty')"></div>
     </div>
   </div>
-</section>
 
-<section id="education">
-  <div class="container">
-    <div class="section-head">
-      <span class="section-tag mono">03 · Parcours</span>
-      <div class="section-icon"><img src="education.png" alt="Éducation" onerror="this.parentElement.innerHTML='🎓';"></div>
-      <h2>Éducation</h2>
+  <div class="card xp rv">
+    <div class="xp-top">
+      <img class="logo-co" src="fujikura.png" alt="Logo Fujikura" onerror="this.style.display='none'">
+      <div><span class="lab mono">PFA2</span><h3>Stage d'application en service logistique</h3><p>Fujikura</p></div>
     </div>
-    <div class="education-timeline">
-      <div class="flow-step fade-in">
-        <div class="flow-marker"><span class="flow-tag">ÉTAPE 01</span><div class="flow-connector"></div></div>
-        <div class="flow-card">
-          <span class="year">2021 — 2022</span>
-          <h3>Baccalauréat</h3>
-          <p class="desc">Diplôme du baccalauréat avec mention très bien | Taroudannt</p>
-        </div>
-      </div>
-      <div class="flow-step fade-in">
-        <div class="flow-marker"><span class="flow-tag">ÉTAPE 02</span><div class="flow-connector"></div></div>
-        <div class="flow-card">
-          <span class="year">2022 — 2024</span>
-          <h3>Cycle Préparatoire</h3>
-          <p class="desc">Classe préparatoire intégrée | Agadir</p>
-        </div>
-      </div>
-      <div class="flow-step fade-in">
-        <div class="flow-marker"><span class="flow-tag">ÉTAPE 03</span><div class="flow-connector"></div></div>
-        <div class="flow-card">
-          <span class="year">2024 — 2027</span>
-          <h3>Cycle d'Ingénieur</h3>
-          <p class="desc">Spécialité : Génie Industriel | Agadir</p>
-        </div>
-      </div>
+    <ul>
+      <li>Analyse et cartographie des processus logistiques liés aux opérations d'importation, d'exportation et de transport national</li>
+      <li>Automatisation du reporting hebdomadaire par le développement d'une macro VBA sous Outlook, permettant l'extraction automatique des données des e-mails vers Excel</li>
+      <li>Conception d'un tableau de bord interactif sous Power BI pour le suivi des coûts, du volume des opérations, des fournisseurs, des projets et des opérations Regular/Special</li>
+      <li>Analyse de la performance logistique et amélioration continue : identification des problèmes, analyse des causes par la méthode des 5 Pourquoi, analyse de Pareto et élaboration d'un plan d'action Lean</li>
+    </ul>
+    <div class="badges"><span class="badge">Power BI</span><span class="badge">VBA</span><span class="badge">5 Pourquoi</span></div>
+    <div class="gal" data-gal>
+      <div class="gi" tabindex="0"><img src="fujikura-1.jpeg" alt="Stage Fujikura — photo 1" onerror="this.parentElement.classList.add('empty')"></div>
+      <div class="gi" tabindex="0"><img src="fujikura-2.jpeg" alt="Stage Fujikura — photo 2" onerror="this.parentElement.classList.add('empty')"></div>
+      <div class="gi" tabindex="0"><img src="fujikura-3.jpeg" alt="Stage Fujikura — photo 3" onerror="this.parentElement.classList.add('empty')"></div>
     </div>
   </div>
-</section>
+</div></section>
 
-<section id="skills">
-  <div class="container">
-    <div class="section-head">
-      <span class="section-tag mono">04 · Boîte à Outils</span>
-      <div class="section-icon"><img src="competence.png" alt="Compétences et outils" onerror="this.parentElement.innerHTML='🧰';"></div>
-      <h2>Compétences et Outils</h2>
-    </div>
-    <div class="tools-grid">
-      <div class="tool-card fade-in"><div class="tool-icon"><img src="icons8-sap-logo-100.png" alt="SAP" onerror="this.parentElement.innerHTML='🏢';"></div><h4>ERP/SAP</h4></div>
-      <div class="tool-card fade-in"><div class="tool-icon"><img src="powerbi.png" alt="Power BI" onerror="this.parentElement.innerHTML='📊';"></div><h4>Power BI</h4></div>
-      <div class="tool-card fade-in"><div class="tool-icon"><img src="excel.png" alt="Excel" onerror="this.parentElement.innerHTML='📗';"></div><h4>Excel</h4></div>
-      <div class="tool-card fade-in"><div class="tool-icon"><img src="msproject.png" alt="MS project" onerror="this.parentElement.innerHTML='📅';"></div><h4>Ms Project</h4></div>
-      <div class="tool-card fade-in"><div class="tool-icon"><img src="TeX.png" alt="LaTeX" onerror="this.parentElement.innerHTML='📝';"></div><h4>LaTeX</h4></div>
-      <div class="tool-card fade-in"><div class="tool-icon"><img src="powerpoint.png" alt="PowerPoint" onerror="this.parentElement.innerHTML='📑';"></div><h4>PowerPoint</h4></div>
-      <div class="tool-card fade-in"><div class="tool-icon"><img src="word.png" alt="Word" onerror="this.parentElement.innerHTML='📄';"></div><h4>Word</h4></div>
-      <div class="tool-card fade-in"><div class="tool-icon"><img src="python.png" alt="Python" onerror="this.parentElement.innerHTML='🐍';"></div><h4>Python</h4></div>
-      <div class="tool-card fade-in"><div class="tool-icon"><img src="Java.png" alt="Java" onerror="this.parentElement.innerHTML='☕';"></div><h4>Java</h4></div>
-      <div class="tool-card fade-in"><div class="tool-icon"><img src="MATLAB.png" alt="MATLAB" onerror="this.parentElement.innerHTML='📐';"></div><h4>MATLAB</h4></div>
-      <div class="tool-card fade-in"><div class="tool-icon"><img src="catia.png" alt="CATIA" onerror="this.parentElement.innerHTML='🔧';"></div><h4>CATIA</h4></div>
-      <div class="tool-card fade-in"><div class="tool-icon"><img src="Vscode.png" alt="VS Code" onerror="this.parentElement.innerHTML='💻';"></div><h4>VS Code</h4></div>
+<section id="certifications" style="background:var(--bg2)"><div class="wrap">
+  <div class="head rv"><span class="num mono">06</span><h2>Certifications</h2></div>
+  <div class="grid">
+    <div class="card cert rv"><div class="ic">🥋</div><div><h3>Lean/Six Sigma White Belt</h3><span class="mono">Certifié</span></div></div>
+    <div class="card cert rv"><div class="ic">⚙️</div><div><h3>Process Management</h3><span class="mono">Coursera</span></div></div>
+    <div class="card cert rv"><div class="ic">📦</div><div><h3>Supply Chain Analyst</h3><span class="mono">Certifié</span></div></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="contact rv">
+    <span class="eyebrow mono" style="margin-bottom:22px">07 · Contact</span>
+    <h2>Discutons.</h2>
+    <p>N'hésitez pas à me contacter pour discuter de projets, d'opportunités ou simplement pour échanger !</p>
+    <div class="hero-cta">
+      <a class="btn p" href="https://www.linkedin.com/in/amouchoussama" target="_blank" rel="noopener"><img class="ci" src="linkedin.png" alt="" onerror="this.outerHTML='💼'">LinkedIn</a>
+      <a class="btn s" href="mailto:amouchoussamaa@gmail.com"><img class="ci" src="gmail.png" alt="" onerror="this.outerHTML='✉️'">Me contacter</a>
     </div>
   </div>
-</section>
+</div></section>
 
-<section id="internship">
-  <div class="container">
-    <div class="section-head">
-      <span class="section-tag mono">05 · Expérience</span>
-      <div class="section-icon"><img src="internship.png" alt="Stage" onerror="this.parentElement.innerHTML='💼';"></div>
-      <h2>Expérience Professionnelle</h2>
-    </div>
+<footer><div class="wrap">© 2026 Amouch Oussama — Tous droits réservés</div></footer>
 
-    <!-- PFA1 -->
-    <div class="internship-card fade-in">
-      <div class="internship-header">
-        <img src="jayda.png" alt="Logo Jayda" class="company-logo" onerror="this.style.display='none';">
-        <div class="internship-info">
-          <span class="label mono">PFA1</span>
-          <h3>Stage d'observation et d'amélioration continue</h3>
-          <p class="company">Jayda</p>
-        </div>
-      </div>
-      <div class="internship-description">
-        <p class="lead">Description du stage :</p>
-        <ul>
-          <li>Observation et compréhension du fonctionnement des différents ateliers de production (abattage, désossage, découpe)</li>
-          <li>Réalisation d'études sur l'amélioration continue et la gestion des flux</li>
-          <li>Utilisation d'outils d'amélioration continue</li>
-        </ul>
-      </div>
-      <div class="tools-used">
-        <span class="tool-badge">5S</span><span class="tool-badge">PDCA</span><span class="tool-badge">DMAIC</span>
-      </div>
-      <div class="gallery">
-        <h4>Galerie</h4>
-        <div class="gallery-grid">
-          <div class="gallery-item" data-count="1 / 3 · voir les photos" tabindex="0"><img src="jayda-1.jpeg" alt="Stage Jayda — photo 1" onerror="this.parentElement.classList.add('empty')"></div>
-          <div class="gallery-item" tabindex="0"><img src="jayda-2.jpeg" alt="Stage Jayda — photo 2" onerror="this.parentElement.classList.add('empty')"></div>
-          <div class="gallery-item" tabindex="0"><img src="jayda-3.jpeg" alt="Stage Jayda — photo 3" onerror="this.parentElement.classList.add('empty')"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- PFA2 -->
-    <div class="internship-card fade-in" style="margin-top:34px;">
-      <div class="internship-header">
-        <img src="fujikura.png" alt="Logo Fujikura" class="company-logo" onerror="this.style.display='none';">
-        <div class="internship-info">
-          <span class="label mono">PFA2</span>
-          <h3>Stage d'application en service logistique</h3>
-          <p class="company">Fujikura</p>
-        </div>
-      </div>
-      <div class="internship-description">
-        <p class="lead">Description du stage :</p>
-        <ul>
-          <li>Analyse et cartographie des processus logistiques liés aux opérations d'importation, d'exportation et de transport national</li>
-          <li>Automatisation du reporting hebdomadaire par le développement d'une macro VBA sous Outlook, permettant l'extraction automatique des données des e-mails vers Excel</li>
-          <li>Conception d'un tableau de bord interactif sous Power BI pour le suivi des coûts, du volume des opérations, des fournisseurs, des projets et des opérations Regular/Special</li>
-          <li>Analyse de la performance logistique et amélioration continue : identification des problèmes, analyse des causes par la méthode des 5 Pourquoi, analyse de Pareto et élaboration d'un plan d'action Lean</li>
-        </ul>
-      </div>
-      <div class="tools-used">
-        <span class="tool-badge">Power BI</span><span class="tool-badge">VBA</span><span class="tool-badge">5 Pourquoi</span>
-      </div>
-      <div class="gallery">
-        <h4>Galerie</h4>
-        <div class="gallery-grid">
-          <div class="gallery-item" data-count="1 / 3 · voir les photos" tabindex="0"><img src="fujikura-1.jpeg" alt="Stage Fujikura — photo 1" onerror="this.parentElement.classList.add('empty')"></div>
-          <div class="gallery-item" tabindex="0"><img src="fujikura-2.jpeg" alt="Stage Fujikura — photo 2" onerror="this.parentElement.classList.add('empty')"></div>
-          <div class="gallery-item" tabindex="0"><img src="fujikura-3.jpeg" alt="Stage Fujikura — photo 3" onerror="this.parentElement.classList.add('empty')"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="certifications">
-  <div class="container">
-    <div class="section-head">
-      <span class="section-tag mono">06 · Validation</span>
-      <div class="section-icon"><img src="certifications.png" alt="Certifications" onerror="this.parentElement.innerHTML='📜';"></div>
-      <h2>Certifications</h2>
-    </div>
-    <div class="cert-grid">
-      <div class="cert-card fade-in"><h3>Lean/Six Sigma White Belt</h3><span class="badge mono">Certifié</span></div>
-      <div class="cert-card fade-in"><h3>Process Management</h3><span class="badge mono">Coursera</span></div>
-      <div class="cert-card fade-in"><h3>Supply Chain Analyst</h3><span class="badge mono">Certifié</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="container">
-    <div class="section-head">
-      <span class="section-tag mono">07 · Contact</span>
-      <div class="section-icon"><img src="contact.png" alt="Contact" onerror="this.parentElement.innerHTML='💬';"></div>
-      <h2>Discutons</h2>
-    </div>
-    <div class="contact-content">
-      <p style="font-size:1.05rem;color:var(--text-secondary);">N'hésitez pas à me contacter pour discuter de projets, d'opportunités ou simplement pour échanger !</p>
-      <div class="contact-buttons">
-        <a href="https://www.linkedin.com/in/amouchoussama" target="_blank" rel="noopener" class="contact-btn">
-          <img src="linkedin.png" alt="LinkedIn" class="contact-icon" onerror="this.outerHTML='<span>💼</span>';"><span>LinkedIn</span>
-        </a>
-        <a href="mailto:amouchoussamaa@gmail.com" class="contact-btn secondary">
-          <img src="gmail.png" alt="Gmail" class="contact-icon" onerror="this.outerHTML='<span>✉️</span>';"><span>Me Contacter</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer><div class="container"><p>&copy; 2026 Amouch Oussama — Tous droits réservés</p></div></footer>
-
-<div class="lightbox" id="lightbox" role="dialog" aria-label="Galerie photos">
-  <button class="lb-btn lb-close" aria-label="Fermer">✕</button>
-  <button class="lb-btn lb-prev" aria-label="Photo précédente">‹</button>
-  <img src="" alt="">
-  <button class="lb-btn lb-next" aria-label="Photo suivante">›</button>
-  <span class="lb-count"></span>
+<div class="lb" id="lb" role="dialog" aria-label="Galerie photos">
+  <button class="cl" aria-label="Fermer">✕</button><button class="pv" aria-label="Précédente">‹</button>
+  <img src="" alt=""><button class="nx" aria-label="Suivante">›</button><span class="ct"></span>
 </div>
 
 <script>
-const observer = new IntersectionObserver(es => {
-  es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: .1, rootMargin: '0px 0px -50px 0px' });
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+// Marquee
+const words=['Lean Six Sigma','Supply Chain','Amélioration Continue','Gestion de Production','Power BI','VBA','Qualité ISO 9001','Maintenance TPM','Gestion de Projets'];
+document.getElementById('track').innerHTML=[...words,...words].map(w=>'<span>'+w+'</span>').join('');
 
-const scrollBtn = document.querySelector('.scroll-indicator');
-scrollBtn.addEventListener('click', () => document.querySelector('#about').scrollIntoView({ behavior: 'smooth' }));
-scrollBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scrollBtn.click(); } });
+// Reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
 
-// Galerie : une vignette, navigation dans la visionneuse
-const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img'), lbCount = lb.querySelector('.lb-count');
-let group = [], idx = 0;
-function show() {
-  const img = group[idx].querySelector('img');
-  lbImg.src = img.src; lbImg.alt = img.alt;
-  lbCount.textContent = (idx + 1) + ' / ' + group.length;
-}
-function step(d) { if (!lb.classList.contains('open')) return; idx = (idx + d + group.length) % group.length; show(); }
-function openGallery(gallery) {
-  group = [...gallery.querySelectorAll('.gallery-item:not(.empty)')];
-  if (!group.length) return;
-  idx = 0; show(); lb.classList.add('open');
-}
-document.querySelectorAll('.gallery').forEach(g => {
-  const cover = g.querySelector('.gallery-item');
-  cover.addEventListener('click', () => openGallery(g));
-  cover.addEventListener('keydown', e => { if (e.key === 'Enter') openGallery(g); });
-});
-lb.querySelector('.lb-next').addEventListener('click', e => { e.stopPropagation(); step(1); });
-lb.querySelector('.lb-prev').addEventListener('click', e => { e.stopPropagation(); step(-1); });
-lb.querySelector('.lb-close').addEventListener('click', () => lb.classList.remove('open'));
-lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') lb.classList.remove('open');
-  if (e.key === 'ArrowRight') step(1);
-  if (e.key === 'ArrowLeft') step(-1);
-});
+// Progress + active nav
+const bar=document.getElementById('progress'),links=[...document.querySelectorAll('nav a.l')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+addEventListener('scroll',()=>{
+  const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=i});
+  links.forEach((a,i)=>a.classList.toggle('on',i===cur));
+},{passive:true});
+
+// Cursor glow + card spotlight
+const glow=document.getElementById('glow');
+addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'},{passive:true});
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+
+// Lightbox
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img'),ct=lb.querySelector('.ct');let g=[],i=0;
+function show(){const im=g[i].querySelector('img');lbi.src=im.src;lbi.alt=im.alt;ct.textContent=(i+1)+' / '+g.length}
+function open(gal,n){g=[...gal.querySelectorAll('.gi:not(.empty)')];if(!g.length)return;i=Math.max(0,g.indexOf(n));show();lb.classList.add('open')}
+function step(d){if(lb.classList.contains('open')){i=(i+d+g.length)%g.length;show()}}
+document.querySelectorAll('[data-gal]').forEach(gal=>gal.querySelectorAll('.gi').forEach(it=>{
+  it.addEventListener('click',()=>open(gal,it));it.addEventListener('keydown',e=>{if(e.key==='Enter')open(gal,it)})}));
+lb.querySelector('.nx').onclick=e=>{e.stopPropagation();step(1)};
+lb.querySelector('.pv').onclick=e=>{e.stopPropagation();step(-1)};
+lb.querySelector('.cl').onclick=()=>lb.classList.remove('open');
+lb.onclick=e=>{if(e.target===lb)lb.classList.remove('open')};
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 </script>
 </body>
 </html>
