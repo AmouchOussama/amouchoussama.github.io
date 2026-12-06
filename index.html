@@ -33,7 +33,7 @@ nav a.cta{background:var(--grad);color:#04141c;font-weight:600;font-size:.82rem;
 .hero{min-height:100vh;position:relative;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden;
 background:radial-gradient(circle at 80% 20%,rgba(45,212,191,.14),transparent 45%),radial-gradient(circle at 10% 80%,rgba(59,130,246,.18),transparent 50%)}
 .hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(circle at 50% 40%,#000,transparent 72%);-webkit-mask-image:radial-gradient(circle at 50% 40%,#000,transparent 72%)}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--a);padding:7px 14px;border:1px solid rgba(45,212,191,.3);border-radius:999px;background:rgba(45,212,191,.07)}
 .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 0 0 rgba(45,212,191,.7);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
@@ -48,14 +48,14 @@ background:radial-gradient(circle at 80% 20%,rgba(45,212,191,.14),transparent 45
 .btn.p:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(45,212,191,.28)}
 .btn.s{border-color:var(--line);color:#fff;background:var(--card)}
 .btn.s:hover{border-color:var(--a);transform:translateY(-3px)}
-.photo{position:relative;width:min(340px,80%);aspect-ratio:1;margin:0 auto}
+.photo{position:relative;width:min(410px,90%);aspect-ratio:1;margin:0 auto;animation:float 6s ease-in-out infinite;will-change:transform}
+.photo::after{content:'';position:absolute;inset:-12%;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,.2),transparent 65%);filter:blur(24px)}
 .photo::before{content:'';position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(from 0deg,var(--b),var(--a),transparent 60%,var(--b));animation:spin 8s linear infinite;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px))}
 @keyframes spin{to{transform:rotate(360deg)}}
 .photo .img{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:4rem;box-shadow:0 30px 70px rgba(0,0,0,.5)}
 .photo img{width:100%;height:100%;object-fit:cover}
-.tag{position:absolute;font-family:'JetBrains Mono';font-size:.7rem;padding:7px 12px;border-radius:8px;background:rgba(10,17,30,.8);backdrop-filter:blur(8px);border:1px solid var(--line);animation:float 4s ease-in-out infinite}
-.tag.t1{top:6%;left:-14%}.tag.t2{bottom:12%;right:-12%;animation-delay:1.2s}.tag.t3{bottom:-2%;left:6%;animation-delay:2.2s}
-@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes bob{50%{transform:translateY(-7px)}}
 
 /* Marquee */
 .marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:16px 0;position:relative;z-index:1}
@@ -85,7 +85,9 @@ h2{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:700;letter-spacing:-1px}
 .card:hover{transform:translateY(-6px);border-color:rgba(45,212,191,.4)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
 .sk{padding:28px 26px}
-.sk .ic{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.25);margin-bottom:18px}
+.sk .ic{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(59,130,246,.16),rgba(45,212,191,.12));border:1px solid rgba(45,212,191,.25);margin-bottom:18px;transition:.35s}
+.ico{width:26px;height:26px;fill:none;stroke:var(--a);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card:hover .ic{transform:scale(1.08) rotate(-4deg);box-shadow:0 8px 22px rgba(45,212,191,.2)}
 .sk h3{font-size:1.1rem;margin-bottom:8px}
 .sk p{color:var(--mute);font-size:.88rem}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
@@ -121,19 +123,39 @@ h2{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:700;letter-spacing:-1px}
 .tl p{color:var(--mute);font-size:.93rem}
 
 /* Tools */
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:18px}
-.tool{padding:26px 12px 20px;text-align:center}
-.tool .ti{height:74px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;margin-bottom:12px}
-.tool img{max-width:78px;max-height:70px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));transition:.3s}
-.tool:hover img{transform:scale(1.12) rotate(-3deg)}
-.tool h4{font-size:.85rem;font-weight:500}
+.tools{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.tool{padding:26px 10px 20px;text-align:center}
+.tool::after{content:'';position:absolute;left:20%;right:20%;bottom:0;height:2px;background:var(--grad);transform:scaleX(0);transition:transform .35s}
+.tool:hover::after{transform:scaleX(1)}
+.tool .ti{height:74px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;margin-bottom:12px;animation:bob 4.6s ease-in-out infinite}
+.tool:nth-child(3n+2) .ti{animation-delay:-1.5s;animation-duration:5.2s}
+.tool:nth-child(3n) .ti{animation-delay:-3s;animation-duration:4.9s}
+.tool img{max-width:78px;max-height:70px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));transition:.35s}
+.tool:hover img{transform:scale(1.14);filter:drop-shadow(0 10px 20px rgba(45,212,191,.35))}
+.tool h4{font-size:.85rem;font-weight:500;transition:color .3s}
+.tool:hover h4{color:var(--a)}
 
 /* Certs */
-.cert{padding:28px;display:flex;gap:18px;align-items:center}
-.cert .ic{font-size:1.8rem;width:56px;height:56px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:14px;background:rgba(45,212,191,.1)}
-.cert h3{font-size:1.02rem;margin-bottom:4px}
-.cert span{font-size:.74rem;color:var(--a);letter-spacing:1px;text-transform:uppercase}
+.cert{padding:28px 26px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.cert .ic{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:linear-gradient(135deg,rgba(59,130,246,.16),rgba(45,212,191,.12));border:1px solid rgba(45,212,191,.25);transition:.35s}
+.cert:hover .ic{transform:scale(1.08) rotate(-4deg)}
+.cert h3{font-size:1.02rem}
+.cert span{margin-top:auto;font-size:.7rem;color:var(--a);letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border:1px solid rgba(45,212,191,.25);border-radius:6px;background:rgba(45,212,191,.07)}
 
+/* Projects */
+.pj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.pj{padding:26px;margin:0;display:flex;flex-direction:column}
+.pj .gal{margin:0 0 24px}
+.pg{display:grid;grid-template-columns:1fr 1fr}
+.pg .gi{width:auto}
+.pg .gi.empty{flex-direction:column;gap:6px;background:linear-gradient(135deg,rgba(59,130,246,.1),rgba(45,212,191,.08))}
+.pg .gi.empty::after{content:attr(data-l)}
+.pj-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.pj-h .ico{width:20px;height:20px}
+.pj-h span{font-size:.74rem;letter-spacing:2px;color:var(--a)}
+.pj-h em{margin-left:auto;font-style:normal;font-size:.68rem;color:var(--mute);padding:3px 10px;border:1px solid var(--line);border-radius:6px}
+.pj h3{font-size:1.3rem;margin-bottom:18px;line-height:1.25}
+.pj .badges{margin-top:auto;padding-top:20px}
 /* Contact */
 .contact{text-align:center;padding:70px 30px;background:linear-gradient(135deg,rgba(59,130,246,.14),rgba(45,212,191,.1));border-radius:28px;border:1px solid var(--line)}
 .contact h2{font-size:clamp(2.2rem,6vw,4.2rem);margin-bottom:16px}
@@ -153,27 +175,32 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
 
 .rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
+.card.rv.done{transition:transform .35s ease,border-color .35s ease}
+.card.rv.in:hover{transform:translateY(-6px);border-color:rgba(45,212,191,.4)}
 
 @media(max-width:860px){
   nav a.l{display:none}
   .hero .wrap,.about{grid-template-columns:1fr}
-  .photo{order:-1;width:min(240px,70%)}
-  .tag{display:none}
+  .photo{order:-1;width:min(290px,78%)}
   section{padding:76px 0}
   .xp{padding:24px}
   .logo-co{width:84px;height:84px}
   .gi{width:calc(33% - 8px)}
+  .pj-grid{grid-template-columns:1fr}
 }
+@media(max-width:1000px){.tools{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.tools{grid-template-columns:repeat(2,1fr)}.pj{padding:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 a:focus-visible,.gi:focus-visible,button:focus-visible{outline:2px solid var(--a);outline-offset:3px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol><symbol id="i-cycle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="i-flow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1M12 18h1M7 18h1"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></symbol><symbol id="i-award" viewBox="0 0 24 24"><path d="m15.48 12.89 1.52 8.53a.5.5 0 0 1-.81.47l-3.58-2.69a1 1 0 0 0-1.2 0l-3.59 2.69a.5.5 0 0 1-.81-.47l1.51-8.53"/><circle cx="12" cy="8" r="6"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9M13 17V5M8 17v-3"/></symbol></svg>
 <div id="progress"></div><div id="glow"></div>
 
 <nav>
   <a class="logo" href="#top">A. <span>OUSSAMA</span></a>
-  <a class="l" href="#about">Profil</a><a class="l" href="#skills">Domaines</a><a class="l" href="#education">Parcours</a><a class="l" href="#tools">Outils</a><a class="l" href="#experience">Expérience</a><a class="l" href="#certifications">Certifs</a>
+  <a class="l" href="#about">Profil</a><a class="l" href="#skills">Domaines</a><a class="l" href="#education">Parcours</a><a class="l" href="#tools">Outils</a><a class="l" href="#experience">Expérience</a><a class="l" href="#projects">Projets</a><a class="l" href="#certifications">Certifs</a>
   <a class="cta" href="#contact">Contact</a>
 </nav>
 
@@ -190,7 +217,7 @@ a:focus-visible,.gi:focus-visible,button:focus-visible{outline:2px solid var(--a
     </div>
     <div class="photo">
       <div class="img"><img src="photo.jpeg" alt="Photo de Amouch Oussama" onerror="this.remove();this.parentElement&&0;document.querySelector('.photo .img').textContent='📷'"></div>
-      <span class="tag t1">Lean Six Sigma</span><span class="tag t2">Supply Chain</span><span class="tag t3">Power BI · VBA</span>
+      
     </div>
   </div>
 </header>
@@ -204,7 +231,7 @@ a:focus-visible,.gi:focus-visible,button:focus-visible{outline:2px solid var(--a
     <div class="stats">
       <div class="stat"><strong>2027</strong><small>Diplôme d'ingénieur</small></div>
       <div class="stat"><strong>2</strong><small>Stages PFA réalisés</small></div>
-      <div class="stat"><strong>3</strong><small>Certifications</small></div>
+      <div class="stat"><strong>4</strong><small>Certifications</small></div>
       <div class="stat"><strong>12</strong><small>Outils maîtrisés</small></div>
     </div>
   </div>
@@ -213,13 +240,14 @@ a:focus-visible,.gi:focus-visible,button:focus-visible{outline:2px solid var(--a
 <section id="skills" style="background:var(--bg2)"><div class="wrap">
   <div class="head rv"><span class="num mono">02</span><h2>Compétences techniques</h2></div>
   <div class="grid">
-    <div class="card sk rv"><span class="n mono">01</span><div class="ic">📊</div><h3>Lean Six Sigma</h3><p>Réduction des variations et élimination du gaspillage dans les processus.</p></div>
-    <div class="card sk rv"><span class="n mono">02</span><div class="ic">🚚</div><h3>Supply Chain</h3><p>Optimisation des flux logistiques et de la chaîne d'approvisionnement.</p></div>
-    <div class="card sk rv"><span class="n mono">03</span><div class="ic">📈</div><h3>Amélioration Continue</h3><p>Kaizen, PDCA et résolution structurée de problèmes.</p></div>
-    <div class="card sk rv"><span class="n mono">04</span><div class="ic">🏭</div><h3>Gestion de Production</h3><p>Planification, pilotage et suivi des ateliers de fabrication.</p></div>
-    <div class="card sk rv"><span class="n mono">05</span><div class="ic">📋</div><h3>Gestion de Projets</h3><p>Coordination des équipes, des délais et des livrables.</p></div>
-    <div class="card sk rv"><span class="n mono">06</span><div class="ic">✅</div><h3>Management de la Qualité</h3><p>Approche processus, satisfaction client et maîtrise des risques.</p><div class="chips"><span class="chip">ISO 9001</span><span class="chip">Audit</span><span class="chip">Processus</span></div></div>
-    <div class="card sk rv"><span class="n mono">07</span><div class="ic">🛠️</div><h3>Management de la Maintenance</h3><p>Pilotage de la maintenance pour maximiser la disponibilité et la fiabilité des équipements.</p><div class="chips"><span class="chip">Corrective</span><span class="chip">Préventive</span><span class="chip">Prédictive</span><span class="chip">Maintenance 4.0</span><span class="chip">TPM</span></div></div>
+    <div class="card sk rv"><span class="n mono">01</span><div class="ic"><svg class="ico"><use href="#i-target"/></svg></div><h3>Lean Six Sigma</h3><p>Réduction des variations et élimination du gaspillage dans les processus.</p></div>
+    <div class="card sk rv"><span class="n mono">02</span><div class="ic"><svg class="ico"><use href="#i-truck"/></svg></div><h3>Supply Chain</h3><p>Optimisation des flux logistiques et de la chaîne d'approvisionnement.</p></div>
+    <div class="card sk rv"><span class="n mono">03</span><div class="ic"><svg class="ico"><use href="#i-cycle"/></svg></div><h3>Amélioration Continue</h3><p>Kaizen, PDCA et résolution structurée de problèmes.</p></div>
+    <div class="card sk rv"><span class="n mono">04</span><div class="ic"><svg class="ico"><use href="#i-flow"/></svg></div><h3>Optimisation des Processus</h3><p>Cartographie, analyse et redéfinition des flux pour gagner en performance, en délais et en coûts.</p><div class="chips"><span class="chip">Process Optimization</span><span class="chip">VSM</span><span class="chip">Pareto</span></div></div>
+    <div class="card sk rv"><span class="n mono">05</span><div class="ic"><svg class="ico"><use href="#i-factory"/></svg></div><h3>Gestion de Production</h3><p>Planification, pilotage et suivi des ateliers de fabrication.</p></div>
+    <div class="card sk rv"><span class="n mono">06</span><div class="ic"><svg class="ico"><use href="#i-clip"/></svg></div><h3>Gestion de Projets</h3><p>Coordination des équipes, des délais et des livrables.</p></div>
+    <div class="card sk rv"><span class="n mono">07</span><div class="ic"><svg class="ico"><use href="#i-shield"/></svg></div><h3>Management de la Qualité</h3><p>Approche processus, satisfaction client et maîtrise des risques.</p><div class="chips"><span class="chip">ISO 9001</span><span class="chip">Audit</span><span class="chip">Processus</span></div></div>
+    <div class="card sk rv"><span class="n mono">08</span><div class="ic"><svg class="ico"><use href="#i-wrench"/></svg></div><h3>Management de la Maintenance</h3><p>Pilotage de la maintenance pour maximiser la disponibilité et la fiabilité des équipements.</p><div class="chips"><span class="chip">Corrective</span><span class="chip">Préventive</span><span class="chip">Prédictive</span><span class="chip">Maintenance 4.0</span><span class="chip">TPM</span></div></div>
   </div>
 </div></section>
 
@@ -291,18 +319,39 @@ a:focus-visible,.gi:focus-visible,button:focus-visible{outline:2px solid var(--a
   </div>
 </div></section>
 
+<section id="projects"><div class="wrap">
+  <div class="head rv"><span class="num mono">06</span><h2>Projets académiques</h2></div>
+  <div class="pj-grid">
+    <article class="card xp pj rv">
+      <div class="gal pg" data-gal><div class="gi" tabindex="0" data-l="Image 1 à ajouter"><img src="projet1-1.jpeg" alt="Analyse des risques et optimisation des stocks – Supply Chain Analytics — image 1" onerror="this.parentElement.classList.add('empty')"></div><div class="gi" tabindex="0" data-l="Image 2 à ajouter"><img src="projet1-2.jpeg" alt="Analyse des risques et optimisation des stocks – Supply Chain Analytics — image 2" onerror="this.parentElement.classList.add('empty')"></div></div>
+      <div class="pj-h"><svg class="ico"><use href="#i-chart"/></svg><span class="mono">PROJET 01</span><em class="mono">ASCM Case Competition</em></div>
+      <h3>Analyse des risques et optimisation des stocks – Supply Chain Analytics</h3>
+      <ul><li>Réalisation d'une analyse globale de la Supply Chain</li><li>Évaluation des risques fournisseurs</li><li>Analyse et classification ABC-XYZ des stocks (risques de rupture et d'obsolescence)</li><li>Étude de la capacité de production de l'usine</li><li>Développement de visualisations interactives avec Python pour analyser les données et appuyer la prise de décision en Supply Chain</li></ul>
+      <div class="badges"><span class="badge">Python</span><span class="badge">ABC-XYZ</span><span class="badge">Risques fournisseurs</span><span class="badge">Data Viz</span></div>
+    </article>
+    <article class="card xp pj rv">
+      <div class="gal pg" data-gal><div class="gi" tabindex="0" data-l="Image 1 à ajouter"><img src="projet2-1.jpeg" alt="Conception et étude de faisabilité d'une Smart Connect Box — image 1" onerror="this.parentElement.classList.add('empty')"></div><div class="gi" tabindex="0" data-l="Image 2 à ajouter"><img src="projet2-2.jpeg" alt="Conception et étude de faisabilité d'une Smart Connect Box — image 2" onerror="this.parentElement.classList.add('empty')"></div></div>
+      <div class="pj-h"><svg class="ico"><use href="#i-box"/></svg><span class="mono">PROJET 02</span><em class="mono">Conception produit</em></div>
+      <h3>Conception et étude de faisabilité d'une Smart Connect Box</h3>
+      <ul><li>Analyse fonctionnelle et analyse des besoins du produit</li><li>Conception et simulation du prototype sur CATIA</li></ul>
+      <div class="badges"><span class="badge">CATIA</span><span class="badge">Analyse fonctionnelle</span><span class="badge">Prototype</span></div>
+    </article>
+  </div>
+</div></section>
+
 <section id="certifications" style="background:var(--bg2)"><div class="wrap">
-  <div class="head rv"><span class="num mono">06</span><h2>Certifications</h2></div>
+  <div class="head rv"><span class="num mono">07</span><h2>Certifications</h2></div>
   <div class="grid">
-    <div class="card cert rv"><div class="ic">🥋</div><div><h3>Lean/Six Sigma White Belt</h3><span class="mono">Certifié</span></div></div>
-    <div class="card cert rv"><div class="ic">⚙️</div><div><h3>Process Management</h3><span class="mono">Coursera</span></div></div>
-    <div class="card cert rv"><div class="ic">📦</div><div><h3>Supply Chain Analyst</h3><span class="mono">Certifié</span></div></div>
+    <div class="card cert rv"><div class="ic"><svg class="ico"><use href="#i-award"/></svg></div><h3>Lean/Six Sigma White Belt</h3><span class="mono">Certifié</span></div>
+    <div class="card cert rv"><div class="ic"><svg class="ico"><use href="#i-layers"/></svg></div><h3>Process Management</h3><span class="mono">Coursera</span></div>
+    <div class="card cert rv"><div class="ic"><svg class="ico"><use href="#i-box"/></svg></div><h3>Supply Chain Analyst</h3><span class="mono">Certifié</span></div>
+    <div class="card cert rv"><div class="ic"><svg class="ico"><use href="#i-cpu"/></svg></div><h3>AI Supply Chain Analyst (CAISCA)</h3><span class="mono">Udemy</span></div>
   </div>
 </div></section>
 
 <section id="contact"><div class="wrap">
   <div class="contact rv">
-    <span class="eyebrow mono" style="margin-bottom:22px">07 · Contact</span>
+    <span class="eyebrow mono" style="margin-bottom:22px">08 · Contact</span>
     <h2>Discutons.</h2>
     <p>N'hésitez pas à me contacter pour discuter de projets, d'opportunités ou simplement pour échanger !</p>
     <div class="hero-cta">
@@ -321,11 +370,11 @@ a:focus-visible,.gi:focus-visible,button:focus-visible{outline:2px solid var(--a
 
 <script>
 // Marquee
-const words=['Lean Six Sigma','Supply Chain','Amélioration Continue','Gestion de Production','Power BI','VBA','Qualité ISO 9001','Maintenance TPM','Gestion de Projets'];
+const words=['Lean Six Sigma','Supply Chain','Amélioration Continue','Gestion de Production','Power BI','VBA','Qualité ISO 9001','Maintenance TPM','Gestion de Projets','Optimisation des Processus','Supply Chain Analytics'];
 document.getElementById('track').innerHTML=[...words,...words].map(w=>'<span>'+w+'</span>').join('');
 
 // Reveal
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>{t.style.transitionDelay='';t.classList.add('done')},1000)}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
 
 // Progress + active nav
